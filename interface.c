@@ -88,7 +88,7 @@ static void imprimirLinhaMeio(EstadoJogo *e, int linha) {
             /* O modificador de formatação '%-2s' é um truque de C que força a string a ocupar 
                SEMPRE 2 caracteres de largura, alinhando à esquerda (por causa do sinal -). 
                Isto impede que cartas como o "10" empurrem a parede direita "│" para o lado. */
-            printf("\u2502 %-2s%s \u2502", LETRAS_VALORES[c.valor], SIMBOLOS_NAIPES[c.naipe]);
+            printf("\u2502 %-2s%s \u2502", letraValor(c.valor), simboloNaipe(c.naipe));
             resetCor(c, dest);
         } else {
             printf("       ");

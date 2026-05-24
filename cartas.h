@@ -44,9 +44,9 @@ typedef struct {
     int            historico_topo;       /* índice do topo do histórico (-1=vazio) */
 } EstadoJogo;
 
-/* ── Constantes de texto exportadas para a interface ── */
-extern const char *SIMBOLOS_NAIPES[];
-extern const char *LETRAS_VALORES[];
+/* ── Acessores de texto (sem variáveis globais) ── */
+const char *simboloNaipe(int naipe);
+const char *letraValor (int valor);
 
 /* ── Protótipos da lógica do jogo ── */
 void prepararBaralho(EstadoJogo *e);

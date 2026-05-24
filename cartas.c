@@ -1,18 +1,25 @@
 #include <stdlib.h>
 #include "cartas.h"
 
-// Símbolos UTF-8 dos naipes (índice = Cartas.naipe). Apenas leitura. 
-const char *SIMBOLOS_NAIPES[] = {
-    "\xE2\x99\xA0",  /* ♠ Espadas */
-    "\xE2\x99\xA5",  /* ♥ Copas   */
-    "\xE2\x99\xA6",  /* ♦ Ouros   */
-    "\xE2\x99\xA3"   /* ♣ Paus    */
-};
+// Devolve o símbolo UTF-8 do naipe (0=Espadas,1=Copas,2=Ouros,3=Paus).
+const char *simboloNaipe(int naipe) {
+    // 'static const' local: vive todo o programa mas NÃO é variável global
+    static const char *simbolos[] = {
+        "\xE2\x99\xA0",  /* ♠ Espadas */
+        "\xE2\x99\xA5",  /* ♥ Copas   */
+        "\xE2\x99\xA6",  /* ♦ Ouros   */
+        "\xE2\x99\xA3"   /* ♣ Paus    */
+    };
+    return simbolos[naipe];
+}
 
-// Representação textual dos valores; índice 0 não utilizado. 
-const char *LETRAS_VALORES[] = {
-    "", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"
-};
+// Devolve a representação textual do valor (1=A, 2-10, 11=J, 12=Q, 13=K).
+const char *letraValor(int valor) {
+    static const char *letras[] = {
+        "", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"
+    };
+    return letras[valor];
+}
 
 
 /* Preenche o baralho com as 52 cartas (4 naipes × 13 valores).
